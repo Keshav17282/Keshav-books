@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PageTurner Books - Find Your Next Favourite Book</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cart-counter {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .cart-counter:hover {
+            transform: scale(1.05);
+        }
+
+        .cart-count {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 0.2rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 5%;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-box button {
+            padding: 1rem 2rem;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-box button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px 30px 0 0;
+            padding: 3rem 5%;
+            margin-top: 2rem;
+            min-height: 60vh;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.8rem;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 1rem 0;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 320px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .book-cover-placeholder {
+            position: relative;
+            z-index: 1;
+        }
+
+        .book-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .book-author {
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .book-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .rating {
+            color: #ffd700;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .add-to-cart:active {
+            transform: scale(0.98);
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #999;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .books-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">📚 PageTurner Books</div>
+        <div class="cart-counter" onclick="viewCart()">
+            🛒 Cart <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>Find Your Next Favourite Book</h1>
+        <p>Discover amazing stories, expand your knowledge, and embark on new adventures</p>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search for books, authors, genres..." onkeyup="searchBooks()">
+            <button onclick="searchBooks()">Search</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterBooks('All')">All</button>
+            <button class="filter-btn" onclick="filterBooks('Fiction')">Fiction</button>
+            <button class="filter-btn" onclick="filterBooks('Non-Fiction')">Non-Fiction</button>
+            <button class="filter-btn" onclick="filterBooks('Academic')">Academic</button>
+            <button class="filter-btn" onclick="filterBooks('Comics')">Comics</button>
+        </div>
+
+        <div class="books-grid" id="booksGrid"></div>
+    </div>
+
+    <script>
+        const books = [
+            { id: 1, title: "The Midnight Library", author: "Matt Haig", price: "₹499", category: "Fiction", rating: 4.5, cover: "https://m.media-amazon.com/images/I/71ls-I6A5KL._AC_UF1000,1000_QL80_.jpg" },
+            { id: 2, title: "Atomic Habits", author: "James Clear", price: "₹599", category: "Non-Fiction", rating: 5, cover: "https://www.thezappybox.com/cdn/shop/files/atomic-habits_gallery_hi-res_01.jpg?v=1756984420&width=1080" },
+            { id: 3, title: "Introduction to Algorithms", author: "Thomas Cormen", price: "₹899", category: "Academic", rating: 4.8, cover: "https://content.packt.com/B31429/cover_image.jpg" },
+            { id: 4, title: "Watchmen", author: "Alan Moore", price: "₹699", category: "Comics", rating: 4.9, cover: "https://m.media-amazon.com/images/I/81Hf9W0uoxL.jpg" },
+            { id: 5, title: "The Silent Patient", author: "Alex Michaelides", price: "₹449", category: "Fiction", rating: 4.6, cover: "https://m.media-amazon.com/images/I/91BbLCJOruL._AC_UF1000,1000_QL80_.jpg" },
+            { id: 6, title: "Sapiens", author: "Yuval Noah Harari", price: "₹649", category: "Non-Fiction", rating: 4.7, cover: "https://www.crossword.in/cdn/shop/products/crosswordonline-books-default-title-sapiens-a-brief-history-of-humankind-the-multi-million-copy-bestseller-paperback-yuval-noah-harari-40421916934361.jpg?v=1745732642" },
+            { id: 7, title: "Data Structures & Algorithms", author: "Narasimha Karumanchi", price: "₹549", category: "Academic", rating: 4.4, cover: "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1473390844i/31923984.jpg" },
+            { id: 8, title: "Maus", author: "Art Spiegelman", price: "₹799", category: "Comics", rating: 5, cover: "https://upload.wikimedia.org/wikipedia/en/7/7d/Maus_%28volume_1%29_cover.jpg" },
+            { id: 9, title: "Where the Crawdads Sing", author: "Delia Owens", price: "₹529", category: "Fiction", rating: 4.5, cover: "https://upload.wikimedia.org/wikipedia/en/2/23/Where_the_Crawdads_Sing_%28film%29.jpg" },
+            { id: 10, title: "Thinking, Fast and Slow", author: "Daniel Kahneman", price: "₹699", category: "Non-Fiction", rating: 4.8, cover: "https://imgv2-2-f.scribdassets.com/img/word_document/182569769/original/216x287/fb2c0855e3/1764652337?v=1" },
+            { id: 12, title: "The Sandman", author: "Neil Gaiman", price: "₹749", category: "Comics", rating: 4.9, cover: "https://cdn2.penguin.com.au/covers/original/9781779516435.jpg" }
+        ];
+
+        let cart = [];
+        let currentFilter = 'All';
+
+        function displayBooks(booksToDisplay) {
+            const grid = document.getElementById('booksGrid');
+            
+            if (booksToDisplay.length === 0) {
+                grid.innerHTML = '<div class="empty-state">No books found. Try adjusting your filters or search.</div>';
+                return;
+            }
+
+            grid.innerHTML = booksToDisplay.map(book => `
+                <div class="book-card">
+                    <div class="book-cover">
+                        ${book.cover ? `<img src="${book.cover}" alt="${book.title}" onerror="this.style.display='none'">` : ''}
+                        <span class="book-cover-placeholder">${book.title.charAt(0)}</span>
+                    </div>
+                    <span class="category-badge">${book.category}</span>
+                    <div class="book-title">${book.title}</div>
+                    <div class="book-author">by ${book.author}</div>
+                    <div class="book-price">${book.price}</div>
+                    <div class="rating">${'★'.repeat(Math.floor(book.rating))}${'☆'.repeat(5 - Math.floor(book.rating))} ${book.rating}</div>
+                    <button class="add-to-cart" onclick="addToCart(${book.id})">Add to Cart</button>
+                </div>
+            `).join('');
+        }
+
+        function filterBooks(category) {
+            currentFilter = category;
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const filtered = category === 'All' ? books : books.filter(book => book.category === category);
+            displayBooks(filtered);
+        }
+
+        function searchBooks() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = books.filter(book => 
+                book.title.toLowerCase().includes(searchTerm) || 
+                book.author.toLowerCase().includes(searchTerm) ||
+                book.category.toLowerCase().includes(searchTerm)
+            );
+
+            if (currentFilter !== 'All') {
+                const categoryFiltered = filtered.filter(book => book.category === currentFilter);
+                displayBooks(categoryFiltered);
+            } else {
+                displayBooks(filtered);
+            }
+        }
+
+        function addToCart(bookId) {
+            const book = books.find(b => b.id === bookId);
+            cart.push(book);
+            updateCartCount();
+            
+            const btn = event.target;
+            btn.textContent = '✓ Added!';
+            btn.style.background = 'linear-gradient(135deg, #00b09b 0%, #96c93d 100%)';
+            
+            setTimeout(() => {
+                btn.textContent = 'Add to Cart';
+                btn.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+            }, 1500);
+        }
+
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+
+        function viewCart() {
+            if (cart.length === 0) {
+                alert('Your cart is empty! Start adding some amazing books.');
+            } else {
+                const cartItems = cart.map(book => `${book.title} - ${book.price}`).join('\n');
+                alert(`Your Cart (${cart.length} items):\n\n${cartItems}`);
+            }
+        }
+
+        displayBooks(books);
+    </script>
+</body>
+</html>
